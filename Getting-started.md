@@ -1,4 +1,4 @@
-# Getting started
+# Getting started - the 5 minute guide
 
 BaseCrawler provides a skeletal implementation of a crawler to minimize the effort to create your own. First, create a class that extends BaseCrawler. In this class, you can customize the behavior of your crawler. There are callbacks available for every stage of crawling. Below you can find a sample implementation:
 ```java
