@@ -1,1 +1,3 @@
-Welcome to the serritor wiki!
+# Documentation
+
+Here you can find the documentation for Serritor.
