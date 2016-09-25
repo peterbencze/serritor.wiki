@@ -36,7 +36,7 @@ int crawlDepth = response.getCrawlDepth();
 
 * Getting the URL of the response
 ```java
-URL responseUrl = response.getUrl();
+URL responseUrl = response.getCurrentUrl();
 ```
 
 * Getting the URL of the referer
@@ -85,7 +85,7 @@ int crawlDepth = response.getCrawlDepth();
 
 * Getting the URL of the response
 ```java
-URL responseUrl = response.getUrl();
+URL responseUrl = response.getCurrentUrl();
 ```
 
 * Getting the URL of the referer
@@ -116,7 +116,7 @@ int crawlDepth = request.getCrawlDepth();
 
 * Getting the URL of the request
 ```java
-URL requestUrl = request.getUrl();
+URL requestUrl = request.getCurrentUrl();
 ```
 
 * Getting the URL of the referer
