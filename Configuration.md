@@ -18,7 +18,7 @@ config.addSeedAsString("http://yourspecificsite.com");
 config.addSeeds(Arrays.asList(new URL("http://yourspecificsite.com"), new URL("http://anothersite.com")));
 config.addSeedsAsStrings(Arrays.asList("http://yourspecificsite.com", "http://anothersite.com"));
 ```
-**Make sure that all the URLs contain a scheme (protocol), otherwise you will get an IllegalArgumentException!**
+**Make sure that all the URLs contain a scheme (protocol).**
 
 ### Specifying the crawling strategy
 There are two available strategies:
