@@ -7,17 +7,25 @@ When your class extends the BaseCrawler class, it inherits a variable called **c
 config.setWebDriver(new ChromeDriver());
 ```
 The crawler uses [HtmlUnitDriver](https://github.com/SeleniumHQ/selenium/wiki/HtmlUnitDriver) by default.
-### Addings seeds
-Start URLs are known as seeds. There are four ways to add seeds to the crawler:
-```java
-// Add a single URL
-config.addSeed(new URL("http://yourspecificsite.com"));
-config.addSeedAsString("http://yourspecificsite.com");
+### Adding crawl seeds
+The first crawl requests that are fed to the crawler before it is started are called crawl seeds. There are four ways to add crawl seeds to the crawler:
 
-// Add a list of URLs
-config.addSeeds(Arrays.asList(new URL("http://yourspecificsite.com"), new URL("http://anothersite.com")));
-config.addSeedsAsStrings(Arrays.asList("http://yourspecificsite.com", "http://anothersite.com"));
+* A single crawl request:
+```java
+CrawlRequest request1 = new CrawlRequestBuilder("http://example.com").build();
+config.addCrawlSeed(request1);
+
+CrawlRequest request2 = new CrawlRequestBuilder(new URL("http://example.com")).build();
+config.addCrawlSeed(request2);
 ```
+
+* A list of crawl requests:
+```java
+CrawlRequest request1 = new CrawlRequestBuilder("http://example1.com").build();
+CrawlRequest request2 = new CrawlRequestBuilder(new URL("http://example2.com")).build();
+config.addCrawlSeeds(Arrays.asList(request1, request2));
+```
+
 **Make sure that all the URLs contain a scheme (protocol).**
 
 ### Specifying the crawling strategy
@@ -34,14 +42,14 @@ The crawler uses breadth-first strategy by default.
 ### Filtering duplicate requests
 **Use this option with caution as the crawler may easily get into crawl loops, if you disable duplicate request filtering!**
 ```java
-config.filterDuplicateRequests(true);
+config.setDuplicateRequestFiltering(true);
 ```
 The crawler filters duplicate requests by default.
 
 ### Filtering offsite requests
 Filters out requests to domains outside the ones covered by the seeds.
 ```java
-config.setFilterOffsiteRequests(true);
+config.setOffsiteRequestFiltering(true);
 ```
 The crawler **does not** filter offsite requests by default.
 
@@ -53,6 +61,14 @@ config.setDelayBetweenRequests(Duration.ofSeconds(1));
 ```
 The crawler does not wait between requests by default.
 
+### Setting the maximum crawl depth
+Specifies the maximum possible crawl depth.
+
+```java
+config.setMaxCrawlDepth(0);
+```
+Zero means no limit, which is the default value.
+
 ---
 
 Finally, here is a sample configuration:
@@ -60,11 +76,22 @@ Finally, here is a sample configuration:
 public class MyCrawler extends BaseCrawler {
     
     public MyCrawler() {
+        // Use Chrome for crawling
         config.setWebDriver(new ChromeDriver());
-        config.setFilterOffsiteRequests(true);
+
+        // Enable offsite request filtering
+        config.setOffsiteRequestFiltering(true);
+
         config.addSeedAsString("http://yourspecificsite.com");
+
+        // Use depth-first crawling strategy
         config.setCrawlingStrategy(CrawlingStrategy.DEPTH_FIRST);
+
+        // Wait 1 second between each request
         config.setDelayBetweenRequests(Duration.ofSeconds(1));
+
+        // Limit the maximum crawl depth to 5
+        config.setMaxCrawlDepth(5);
     }
 }
 
