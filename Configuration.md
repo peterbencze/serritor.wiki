@@ -30,8 +30,8 @@ config.addCrawlSeeds(Arrays.asList(request1, request2));
 
 ### Specifying the crawling strategy
 There are two available strategies:
-* Breadth-first: orders URLs by the lowest crawl depth
-* Depth-first: orders URLs by the highest crawl depth
+* Breadth-first: orders requests by the lowest crawl depth
+* Depth-first: orders requests by the highest crawl depth
 ```java
 config.setCrawlingStrategy(CrawlingStrategy.BREADTH_FIRST);
 
