@@ -5,24 +5,33 @@ BaseCrawler provides a skeletal implementation of a crawler to minimize the effo
 public class MyCrawler extends BaseCrawler {
 
     public MyCrawler() {
-        config.addSeedAsString("http://yourspecificwebsite.com");
-        config.setFilterOffsiteRequests(true);
+        // Enable offsite request filtering
+        config.setOffsiteRequestFiltering(true);
+
+        // Add a crawl seed, this is where the crawling starts
+        CrawlRequest request = new CrawlRequestBuilder("http://example.com").build();
+        config.addCrawlSeed(request);
     }
 
     @Override
-    protected void onResponseComplete(HtmlResponse response) {
-        List<WebElement> links = response.getWebDriver().findElements(By.tagName("a"));
-        links.stream().forEach((WebElement link) -> crawlUrlAsString(link.getAttribute("href")));
+    protected void onResponseComplete(final HtmlResponse response) {
+        // Crawl every link that can be found on the page
+        response.getWebDriver().findElements(By.tagName("a"))
+                .stream()
+                .forEach((WebElement link) -> {
+                    CrawlRequest request = new CrawlRequestBuilder(link.getAttribute("href")).build();
+                    crawl(request);
+                });
     }
 
     @Override
-    protected void onNonHtmlResponse(NonHtmlResponse response) {
-        System.out.println("Received a non-HTML response from: " + response.getCurrentUrl());
+    protected void onNonHtmlResponse(final NonHtmlResponse response) {
+        System.out.println("Received a non-HTML response from: " + response.getCrawlRequest().getRequestUrl());
     }
 
     @Override
-    protected void onUnsuccessfulRequest(UnsuccessfulRequest request) {
-        System.out.println("Could not get response from: " + request.getCurrentUrl());
+    protected void onUnsuccessfulRequest(final UnsuccessfulRequest request) {
+        System.out.println("Could not get response from: " + request.getCrawlRequest().getRequestUrl());
     }
 }
 ```
