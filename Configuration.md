@@ -12,10 +12,10 @@ The first crawl requests that are fed to the crawler before it is started are ca
 
 * A single crawl request:
 ```java
-CrawlRequest request1 = new CrawlRequestBuilder("http://example.com").build();
+CrawlRequest request1 = new CrawlRequestBuilder("http://example1.com").build();
 config.addCrawlSeed(request1);
 
-CrawlRequest request2 = new CrawlRequestBuilder(new URL("http://example.com")).build();
+CrawlRequest request2 = new CrawlRequestBuilder(new URL("http://example2.com")).build();
 config.addCrawlSeed(request2);
 ```
 
@@ -82,7 +82,9 @@ public class MyCrawler extends BaseCrawler {
         // Enable offsite request filtering
         config.setOffsiteRequestFiltering(true);
 
-        config.addSeedAsString("http://yourspecificsite.com");
+        // Add a crawl seed
+        CrawlRequest request = new CrawlRequestBuilder("http://example.com").build();
+        config.addCrawlSeed(request);
 
         // Use depth-first crawling strategy
         config.setCrawlingStrategy(CrawlingStrategy.DEPTH_FIRST);
