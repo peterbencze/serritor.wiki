@@ -29,29 +29,29 @@ protected void onResponseComplete(final HtmlResponse response) {
 ### HtmlResponse
 The HtmlResponse parameter represents the actual HTML response.
 
-* Getting the URL of the referer
+* Getting the URL of the referer (crawl seeds have no referer)
 ```java
-URL refererUrl = response.getRefererUrl();
+public final Optional<URL> getRefererUrl()
 ```
 
 * Getting the crawl depth of the response
 ```java
-int crawlDepth = response.getCrawlDepth();
+public final int getCrawlDepth()
 ```
 
 * Getting the crawl request that was processed by the crawler
 ```java
-CrawlRequest request = response.getCrawlRequest();
+public final CrawlRequest getCrawlRequest()
 ```
 
 * Getting the HTTP HEAD response
 ```java
-HttpHeadResponse httpHeadResponse = response.getHttpHeadResponse();
+public HttpHeadResponse getHttpHeadResponse()
 ```
 
 * Getting the WebDriver instance
 ```java
-WebDriver driver = response.getWebDriver();
+public WebDriver getWebDriver()
 ```
 
 ## onResponseTimeout
@@ -78,24 +78,24 @@ URLs that point to non-HTML content aren't opened in the browser. That means you
 ### NonHtmlResponse
 The NonHtmlResponse parameter represents the actual non-HTML response.
 
-* Getting the URL of the referer
+* Getting the URL of the referer (crawl seeds have no referer)
 ```java
-URL refererUrl = response.getRefererUrl();
+public final Optional<URL> getRefererUrl()
 ```
 
 * Getting the crawl depth of the response
 ```java
-int crawlDepth = response.getCrawlDepth();
+public final int getCrawlDepth()
 ```
 
 * Getting the crawl request that was processed by the crawler
 ```java
-CrawlRequest request = response.getCrawlRequest();
+public final CrawlRequest getCrawlRequest()
 ```
 
 * Getting the HTTP HEAD response
 ```java
-HttpHeadResponse httpHeadResponse = response.getHttpHeadResponse();
+public HttpHeadResponse getHttpHeadResponse()
 ```
 
 ## onUnsuccessfulRequest
@@ -109,24 +109,24 @@ protected void onUnsuccessfulRequest(final UnsuccessfulRequest request) {
 ### UnsuccessfulRequest
 The UnsuccessfulRequest represents the actual unsuccessful request.
 
-* Getting the URL of the referer
+* Getting the URL of the referer (crawl seeds have no referer)
 ```java
-URL refererUrl = request.getRefererUrl();
+public final Optional<URL> getRefererUrl()
 ```
 
-* Getting the crawl depth of the request
+* Getting the crawl depth of the response
 ```java
-int crawlDepth = request.getCrawlDepth();
+public final int getCrawlDepth()
 ```
 
 * Getting the crawl request that was processed by the crawler
 ```java
-CrawlRequest request = response.getCrawlRequest();
+public final CrawlRequest getCrawlRequest()
 ```
 
 * Getting the exception that was thrown
 ```java
-IOException exception = request.getException();
+public IOException getException()
 ```
 
 ## onFinish
