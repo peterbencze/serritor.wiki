@@ -2,11 +2,6 @@
 
 When your class extends the BaseCrawler class, it inherits a variable called **config**. This variable is an instance of CrawlerConfiguration, which is used to configure the crawler. This variable cannot be overriden. The settings come into effect when the crawler's start method is called.
 
-### Setting the WebDriver
-```java
-config.setWebDriver(new ChromeDriver());
-```
-The crawler uses [HtmlUnitDriver](https://github.com/SeleniumHQ/selenium/wiki/HtmlUnitDriver) by default.
 ### Adding crawl seeds
 The first crawl requests that are fed to the crawler before it is started are called crawl seeds. There are four ways to add crawl seeds to the crawler:
 
@@ -76,9 +71,6 @@ Finally, here is a sample configuration:
 public class MyCrawler extends BaseCrawler {
     
     public MyCrawler() {
-        // Use Chrome for crawling
-        config.setWebDriver(new ChromeDriver());
-
         // Enable offsite request filtering
         config.setOffsiteRequestFiltering(true);
 
@@ -96,4 +88,3 @@ public class MyCrawler extends BaseCrawler {
         config.setMaxCrawlDepth(5);
     }
 }
-
