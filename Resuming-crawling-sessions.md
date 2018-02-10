@@ -28,11 +28,11 @@ FileInputStream in = new FileInputStream("crawler_state.dat");
 Resume crawling using HtmlUnit headless browser:
 ```java
 // Use HtmlUnit headless browser
-myCrawler.resume(in);
+myCrawler.resumeState(in);
 ```
 
 Resume crawling using browser specified by the given WebDriver instance:
 ```java
 // Use Google Chrome
-myCrawler.resume(new ChromeDriver(), in);
+myCrawler.resumeState(new ChromeDriver(), in);
 ```
