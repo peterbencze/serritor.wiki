@@ -1,6 +1,6 @@
 # Configuring your crawler
 
-When your class extends the BaseCrawler class, it inherits a variable called **config**. This variable is an instance of CrawlerConfiguration, which is used to configure the crawler. This variable cannot be overriden. The settings come into effect when the crawler's start method is called.
+When your class extends the _BaseCrawler_ class, it inherits a field called _configurator_. This field is an instance of _CrawlerConfigurator_, which is used to configure the crawler. This field cannot be overriden. The settings come into effect when the crawler's _start_ method is called.
 
 ### Adding crawl seeds
 The first crawl requests that are fed to the crawler before it is started are called crawl seeds. There are four ways to add crawl seeds to the crawler:
@@ -8,17 +8,17 @@ The first crawl requests that are fed to the crawler before it is started are ca
 * A single crawl request:
 ```java
 CrawlRequest request1 = new CrawlRequestBuilder("http://example1.com").build();
-config.addCrawlSeed(request1);
+configurator.addCrawlSeed(request1);
 
 CrawlRequest request2 = new CrawlRequestBuilder(new URL("http://example2.com")).build();
-config.addCrawlSeed(request2);
+configurator.addCrawlSeed(request2);
 ```
 
 * A list of crawl requests:
 ```java
 CrawlRequest request1 = new CrawlRequestBuilder("http://example1.com").build();
 CrawlRequest request2 = new CrawlRequestBuilder(new URL("http://example2.com")).build();
-config.addCrawlSeeds(Arrays.asList(request1, request2));
+configurator.addCrawlSeeds(Arrays.asList(request1, request2));
 ```
 
 **Make sure that all the URLs contain a scheme (protocol).**
@@ -28,41 +28,68 @@ There are two available strategies:
 * Breadth-first: orders requests by the lowest crawl depth
 * Depth-first: orders requests by the highest crawl depth
 ```java
-config.setCrawlingStrategy(CrawlingStrategy.BREADTH_FIRST);
+configurator.setCrawlingStrategy(CrawlingStrategy.BREADTH_FIRST);
 
-config.setCrawlingStrategy(CrawlingStrategy.DEPTH_FIRST);
+configurator.setCrawlingStrategy(CrawlingStrategy.DEPTH_FIRST);
 ```
 The crawler uses breadth-first strategy by default.
 
 ### Filtering duplicate requests
 **Use this option with caution as the crawler may easily get into crawl loops, if you disable duplicate request filtering!**
 ```java
-config.setDuplicateRequestFiltering(true);
+configurator.setDuplicateRequestFiltering(true);
 ```
 The crawler filters duplicate requests by default.
 
 ### Filtering offsite requests
 Filters out requests to domains outside the ones covered by the seeds.
 ```java
-config.setOffsiteRequestFiltering(true);
+configurator.setOffsiteRequestFiltering(true);
 ```
 The crawler **does not** filter offsite requests by default.
 
-### Setting the delay between requests
-Specifies the time to wait between each request.
-
+### Setting the crawl delay strategy
+There are three available strategies:
+* Fixed: the delay is constant and equals to the duration specified in the configuration
+* Adaptive: the delay corresponds to the page loading time, if it is between the specified range, otherwise the minimum or maximum duration is used
+* Random: the delay is randomized between the specified minimum and maximum range
 ```java
-config.setDelayBetweenRequests(Duration.ofSeconds(1));
+configurator.setCrawlDelayStrategy(CrawlDelayStrategy.FIXED);
+
+configurator.setCrawlDelayStrategy(CrawlDelayStrategy.ADAPTIVE);
+
+configurator.setCrawlDelayStrategy(CrawlDelayStrategy.RANDOM);
 ```
-The crawler does not wait between requests by default.
+The crawler uses fixed crawl delay strategy by default (with the duration of zero second).
+
+### Setting the fixed crawl delay duration
+Specifies the exact duration of delay between each request.
+```java
+configurator.setFixedCrawlDelayDuration(Duration.ofSeconds(0));
+```
+Zero means no delay, this is the default value.
+
+### Setting the minimum crawl delay duration
+Specifies the minimum duration of delay between each request. This duration should be less than the maximum and cannot be negative.
+```java
+configurator.setMinimumCrawlDelayDuration(Duration.ofSeconds(1));
+```
+The minimum crawl delay duration is 1 second by default.
+
+### Setting the maximum crawl delay duration
+Specifies the maximum duration of delay between each request. This duration should be higher than the minimum.
+```java
+configurator.setMaximumCrawlDelayDuration(Duration.ofMinutes(1));
+```
+The maximum crawl delay duration is 1 minute by default.
 
 ### Setting the maximum crawl depth
 Specifies the maximum possible crawl depth.
 
 ```java
-config.setMaxCrawlDepth(0);
+configurator.setMaximumCrawlDepth(0);
 ```
-Zero means no limit, which is the default value.
+Zero means no limit, this is the default value.
 
 ---
 
@@ -72,19 +99,20 @@ public class MyCrawler extends BaseCrawler {
     
     public MyCrawler() {
         // Enable offsite request filtering
-        config.setOffsiteRequestFiltering(true);
+        configurator.setOffsiteRequestFiltering(true);
 
         // Add a crawl seed
         CrawlRequest request = new CrawlRequestBuilder("http://example.com").build();
-        config.addCrawlSeed(request);
+        configurator.addCrawlSeed(request);
 
         // Use depth-first crawling strategy
-        config.setCrawlingStrategy(CrawlingStrategy.DEPTH_FIRST);
+        configurator.setCrawlingStrategy(CrawlingStrategy.DEPTH_FIRST);
 
-        // Wait 1 second between each request
-        config.setDelayBetweenRequests(Duration.ofSeconds(1));
+        // Wait a second between each request
+        configurator.setCrawlDelayStrategy(CrawlDelayStrategy.FIXED);
+        configurator.setFixedCrawlDelayDuration(Duration.ofSeconds(1));
 
         // Limit the maximum crawl depth to 5
-        config.setMaxCrawlDepth(5);
+        configurator.setMaximumCrawlDepth(5);
     }
 }
