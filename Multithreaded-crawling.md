@@ -1,5 +1,5 @@
 # Running your crawlers in seperate threads
-First, your class must implement the Runnable interface. The run method should call the crawler's start method.
+First, your class must implement the _Runnable_ interface. The _run_ method should call the crawler's _start_ method.
 ```java
 public class MyCrawler extends BaseCrawler implements Runnable {
 
