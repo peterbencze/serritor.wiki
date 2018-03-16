@@ -3,7 +3,7 @@
 When your class extends the _BaseCrawler_ class, it inherits a field called _configurator_. This field is an instance of _CrawlerConfigurator_, which is used to configure the crawler. This field cannot be overriden. The settings come into effect when the crawler's _start_ method is called.
 
 ### Adding crawl seeds
-The first crawl requests that are fed to the crawler before it is started are called crawl seeds. There are four ways to add crawl seeds to the crawler:
+The first crawl requests that are fed to the crawler before it is started are called crawl seeds. There are two ways to add crawl seeds to the crawler:
 
 * A single crawl request:
 ```java
@@ -21,7 +21,7 @@ CrawlRequest request2 = new CrawlRequestBuilder(new URL("http://example2.com")).
 configurator.addCrawlSeeds(Arrays.asList(request1, request2));
 ```
 
-**Make sure that all the URLs contain a scheme (protocol).**
+**Make sure that the formats of the URLs are valid!**
 
 ### Specifying the crawling strategy
 There are two available strategies:
@@ -42,11 +42,26 @@ configurator.setDuplicateRequestFiltering(true);
 The crawler filters duplicate requests by default.
 
 ### Filtering offsite requests
-Filters out requests to domains outside the ones covered by the seeds.
+Filters out requests which do not belong in the crawl domain.
 ```java
 configurator.setOffsiteRequestFiltering(true);
 ```
 The crawler **does not** filter offsite requests by default.
+
+### Adding allowed crawl domains
+Crawl domains represent internet domains in which crawling is allowed. There are two ways to add crawl domains:
+
+* A single crawl domain:
+```java
+configurator.addAllowedCrawlDomain("example.com");
+```
+
+* A list of crawl domains:
+```java
+configurator.addAllowedCrawlDomains(Arrays.asList("example1.com", "example2.com"));
+```
+
+**Make sure that you always specify at least one crawl domain when offsite request filtering is enabled!**
 
 ### Setting the crawl delay strategy
 There are three available strategies:
