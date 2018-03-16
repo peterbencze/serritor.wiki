@@ -3,7 +3,7 @@
 Sometimes, especially for large sites, it's desirable to stop and save crawling sessions and be able to resume them later.
 
 ### Saving state
-Saving is only possible when the crawler is **stopped**. When saving a crawler session, everything gets saved **except for the WebDriver**. That's because the WebDriver isn't serializable.
+Saving is only possible when the crawler is stopped.
 
 ```java
 MyCrawler myCrawler = new MyCrawler();
@@ -17,7 +17,7 @@ myCrawler.saveState(out);
 ```
 
 ### Resuming state
-Resuming is only possible when the crawler is **not started**.
+Resuming is only possible when the crawler is not started.
 
 Load saved state:
 ```java
@@ -31,7 +31,7 @@ Resume crawling using HtmlUnit headless browser:
 myCrawler.resumeState(in);
 ```
 
-Resume crawling using browser specified by the given WebDriver instance:
+Resume crawling using the browser specified by the given _WebDriver_ instance:
 ```java
 // Use Google Chrome
 myCrawler.resumeState(new ChromeDriver(), in);
