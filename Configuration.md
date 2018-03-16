@@ -74,14 +74,14 @@ Specifies the minimum duration of delay between each request. This duration shou
 ```java
 configurator.setMinimumCrawlDelayDuration(Duration.ofSeconds(1));
 ```
-The minimum crawl delay duration is 1 second by default.
+The minimum crawl delay is 1 second by default.
 
 ### Setting the maximum crawl delay duration
 Specifies the maximum duration of delay between each request. This duration should be higher than the minimum.
 ```java
 configurator.setMaximumCrawlDelayDuration(Duration.ofMinutes(1));
 ```
-The maximum crawl delay duration is 1 minute by default.
+The maximum crawl delay is 1 minute by default.
 
 ### Setting the maximum crawl depth
 Specifies the maximum possible crawl depth.
