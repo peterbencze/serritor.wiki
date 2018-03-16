@@ -2,14 +2,14 @@
 Crawl requests are used for specifying what URLs should be visited by the crawler.
 
 ## Making a crawl request
-Crawl requests are built using a CrawlRequestBuilder instance. There are two constructors available for CrawlRequestBuilder:
-1. The first constructor expects the request's URL as a String instance.
+Crawl requests are built using a _CrawlRequestBuilder_ instance. There are two constructors available for _CrawlRequestBuilder_:
+1. The first constructor expects the request's URL as a _String_ instance.
 ```java
 public CrawlRequestBuilder(final String requestUrl)
 ```
-2. The second constructor expects the request's URL as a URL instance.
+2. The second constructor expects the request's URL as a _URI_ instance.
 ```java
-public CrawlRequestBuilder(final URL requestUrl)
+public CrawlRequestBuilder(final URI requestUrl)
 ```
 
 ## Setting the request's priority
@@ -19,13 +19,13 @@ public CrawlRequestBuilder setPriority(final int priority)
 ```
 
 ## Setting additional metadata for the request
-This additional metadata can be later accessed (in the response objects) when the crawler processed the request. Please note that the provided metadata should be serializable.
+This additional metadata can be later accessed (in the response objects) when the crawler has processed the request. **Please note that the provided metadata should be serializable.**
 ```java
 public CrawlRequestBuilder setMetadata(final Serializable metadata)
 ```
 
 ## Building the crawl request
-The builder's build method returns the specified CrawlRequest instance which can be fed to the crawler.
+The builder's _build_ method returns the specified _CrawlRequest_ instance which can be fed to the crawler.
 ```java
 public CrawlRequest build()
 ```
