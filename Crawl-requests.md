@@ -3,11 +3,11 @@ Crawl requests are used for specifying what URLs should be visited by the crawle
 
 ## Creating a crawl request
 Crawl requests are built using a _CrawlRequestBuilder_ instance. There are two constructors available for _CrawlRequestBuilder_:
-1. The first constructor expects the request's URL as a _String_ instance.
+* The first constructor expects the request's URL as a _String_ instance.
 ```java
 public CrawlRequestBuilder(final String requestUrl)
 ```
-2. The second constructor expects the request's URL as a _URI_ instance.
+* The second constructor expects the request's URL as a _URI_ instance.
 ```java
 public CrawlRequestBuilder(final URI requestUrl)
 ```
