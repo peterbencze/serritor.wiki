@@ -31,7 +31,7 @@ The HtmlResponse parameter represents the actual HTML response.
 
 * Getting the URL of the referer (crawl seeds have no referer)
 ```java
-public final Optional<URL> getRefererUrl()
+public final Optional<URI> getRefererUrl()
 ```
 
 * Getting the crawl depth of the response
@@ -80,7 +80,7 @@ The NonHtmlResponse parameter represents the actual non-HTML response.
 
 * Getting the URL of the referer (crawl seeds have no referer)
 ```java
-public final Optional<URL> getRefererUrl()
+public final Optional<URI> getRefererUrl()
 ```
 
 * Getting the crawl depth of the response
@@ -111,7 +111,7 @@ The UnsuccessfulRequest represents the actual unsuccessful request.
 
 * Getting the URL of the referer (crawl seeds have no referer)
 ```java
-public final Optional<URL> getRefererUrl()
+public final Optional<URI> getRefererUrl()
 ```
 
 * Getting the crawl depth of the response
