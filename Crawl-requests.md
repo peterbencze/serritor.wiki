@@ -12,19 +12,19 @@ public CrawlRequestBuilder(final String requestUrl)
 public CrawlRequestBuilder(final URI requestUrl)
 ```
 
-## Setting the request's priority
+### Setting the request's priority
 The priority is used by the crawl frontier to define the order used to process crawl requests. Requests with a higher priority value will be processed earlier. Negative values represent low priority.
 ```java
 public CrawlRequestBuilder setPriority(final int priority)
 ```
 
-## Setting additional metadata for the request
+### Setting additional metadata for the request
 This additional metadata can be later accessed (in the response objects) when the crawler has processed the request. **Please note that the provided metadata should be serializable.**
 ```java
 public CrawlRequestBuilder setMetadata(final Serializable metadata)
 ```
 
-## Building the crawl request
+### Building the crawl request
 The builder's _build_ method returns the specified _CrawlRequest_ instance which can be fed to the crawler.
 ```java
 public CrawlRequest build()
