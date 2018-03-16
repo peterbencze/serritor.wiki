@@ -1,7 +1,7 @@
 # Crawl requests
 Crawl requests are used for specifying what URLs should be visited by the crawler.
 
-## Making a crawl request
+## Creating a crawl request
 Crawl requests are built using a _CrawlRequestBuilder_ instance. There are two constructors available for _CrawlRequestBuilder_:
 1. The first constructor expects the request's URL as a _String_ instance.
 ```java
