@@ -14,6 +14,17 @@ public class MyCrawler extends BaseCrawler implements Runnable {
 
 Finally, start your crawler:
 ```java
-MyCrawler myCrawler = new MyCrawler();
-new Thread(myCrawler).start();
+public static void main(String[] args) {
+    // Create the configuration
+    CrawlerConfiguration config = new CrawlerConfigurationBuilder().setOffsiteRequestFiltering(true)
+            .addAllowedCrawlDomain("example.com")
+            .addCrawlSeed(new CrawlRequestBuilder("http://example.com").build())
+            .build();
+
+    // Create the crawler using the configuration above
+    MyCrawler crawler = new MyCrawler(config);
+
+    // Start it
+    new Thread(myCrawler).start();
+}
 ```
