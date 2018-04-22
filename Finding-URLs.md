@@ -67,9 +67,10 @@ public class MyCrawler extends BaseCrawler {
 
     private final UrlFinder urlFinder;
 
-    public MyCrawler() {
-        ...
-
+    public MyCrawler(final CrawlerConfiguration config) {
+        super(config);
+        
+        // Extract URLs from links on the crawled page
         urlFinder = new UrlFinderBuilder(Pattern.compile(".+")).build();
     }
 
