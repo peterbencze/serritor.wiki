@@ -98,6 +98,11 @@ public final CrawlRequest getCrawlRequest()
 public HttpHeadResponse getHttpHeadResponse()
 ```
 
+* Downloading the file
+```java
+public void downloadFile(final File destination)
+```
+
 ## onUnsuccessfulRequest
 Called when the request fails.
 ```java
