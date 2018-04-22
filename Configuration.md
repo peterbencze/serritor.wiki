@@ -94,6 +94,12 @@ public CrawlerConfigurationBuilder setMaximumCrawlDepth(final int maxCrawlDepth)
 ```
 Zero means no limit, this is the default value.
 
+### Building the configuration
+Builds the configured _CrawlerConfiguration_ instance.
+```java
+public CrawlerConfiguration build()
+```
+
 ---
 
 Finally, here is a sample configuration:
