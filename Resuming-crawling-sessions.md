@@ -1,12 +1,14 @@
 # Resuming your previously saved crawling sessions
 
-Sometimes, especially for large sites, it's desirable to stop and save crawling sessions and be able to resume them later.
+Sometimes - especially for large sites - it's desirable to stop and save crawling sessions and be able to resume them later.
 
 ### Saving state
 Saving is only possible when the crawler is stopped.
 
 ```java
-MyCrawler myCrawler = new MyCrawler();
+CrawlerConfiguration config = ...
+
+MyCrawler myCrawler = new MyCrawler(config);
 myCrawler.start();
 
 ...
@@ -21,7 +23,9 @@ Resuming is only possible when the crawler is not started.
 
 Load saved state:
 ```java
-MyCrawler myCrawler = new MyCrawler();
+CrawlerConfiguration config = ...
+
+MyCrawler myCrawler = new MyCrawler(config);
 FileInputStream in = new FileInputStream("crawler_state.dat");
 ```
 
