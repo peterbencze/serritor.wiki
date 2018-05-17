@@ -13,17 +13,13 @@ There are callbacks available for every stage of crawling. These callback are:
 ## onBegin
 Called when the crawler is about to begin its operation.
 ```java
-@Override
-protected void onBegin() {
-}
+protected void onBegin()
 ```
 
 ## onResponseComplete
 Called after the browser loads the given URL.
 ```java
-@Override
-protected void onResponseComplete(final HtmlResponse response) {
-}
+protected void onResponseComplete(final HtmlResponse response)
 ```
 
 ### HtmlResponse
@@ -59,9 +55,7 @@ Called when the loading of the given URL times out in the browser.
 
 **Use this callback with caution: the page might be half-loaded or not loaded at all!**
 ```java
-@Override
-protected void onResponseTimeout(final HtmlResponse response) {
-}
+protected void onResponseTimeout(final HtmlResponse response)
 ```
 
 The HtmlResponse parameter represents the actual HTML response. The parameter is the same as in onResponseComplete.
@@ -69,9 +63,7 @@ The HtmlResponse parameter represents the actual HTML response. The parameter is
 ## onNonHtmlResponse
 Called when getting a non-HTML response.
 ```java
-@Override
-protected void onNonHtmlResponse(final NonHtmlResponse response) {
-}
+protected void onNonHtmlResponse(final NonHtmlResponse response)
 ```
 URLs that point to non-HTML content aren't opened in the browser. That means you don't get access to the WebDriver instance in this callback.
 
@@ -106,9 +98,7 @@ public void downloadFile(final File destination)
 ## onUnsuccessfulRequest
 Called when the request fails.
 ```java
-@Override
-protected void onUnsuccessfulRequest(final UnsuccessfulRequest request) {
-}
+protected void onUnsuccessfulRequest(final UnsuccessfulRequest request)
 ```
 
 ### UnsuccessfulRequest
@@ -137,7 +127,5 @@ public IOException getException()
 ## onFinish
 Called when the crawler successfully finishes its operation.
 ```java
-@Override
-protected void onFinish() {
-}
+protected void onFinish()
 ```
