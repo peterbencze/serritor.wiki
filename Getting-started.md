@@ -1,6 +1,6 @@
 # Getting started - the 5 minute guide
 
-_BaseCrawler_ provides a skeletal implementation of a crawler to minimize the effort to create your own. First, create a class that extends _BaseCrawler_. In this class, you can implement the behavior of your crawler. There are callbacks available for every stage of crawling. Below you can find an example:
+The _BaseCrawler_ abstract class provides a skeletal implementation of a crawler to minimize the effort to create your own. The extending class should define the logic of the crawler. Below you can find a simple example that is enough to get you started:
 ```java
 public class MyCrawler extends BaseCrawler {
 
@@ -14,31 +14,24 @@ public class MyCrawler extends BaseCrawler {
     }
 
     @Override
-    protected void onResponseComplete(final HtmlResponse response) {
+    protected void onPageLoad(final PageLoadEvent event) {
         // Crawl every URL that match the given pattern
-        urlFinder.findUrlsInResponse(response)
+        urlFinder.findUrlsInPage(event)
                 .stream()
                 .map(CrawlRequestBuilder::new)
                 .map(CrawlRequestBuilder::build)
                 .forEach(this::crawl);
-    }
-
-    @Override
-    protected void onNonHtmlResponse(final NonHtmlResponse response) {
-        System.out.println("Received a non-HTML response from: " + response.getCrawlRequest().getRequestUrl());
-    }
-
-    @Override
-    protected void onUnsuccessfulRequest(final UnsuccessfulRequest request) {
-        System.out.println("Could not get response from: " + request.getCrawlRequest().getRequestUrl());
+        
+        // ...
     }
 }
 ```
 By default, the crawler uses [HtmlUnit headless browser](http://htmlunit.sourceforge.net/):
 ```java
-public static void main(String[] args) {
+public static void main(final String[] args) {
     // Create the configuration
-    CrawlerConfiguration config = new CrawlerConfigurationBuilder().setOffsiteRequestFiltering(true)
+    CrawlerConfiguration config = new CrawlerConfigurationBuilder()
+            .setOffsiteRequestFiltering(true)
             .addAllowedCrawlDomain("example.com")
             .addCrawlSeed(new CrawlRequestBuilder("http://example.com").build())
             .build();
@@ -50,11 +43,12 @@ public static void main(String[] args) {
     crawler.start();
 }
 ```
-Of course, you can also use any other browsers by specifying a corresponding _WebDriver_ instance:
+Of course, you can also use any other browsers by specifying a corresponding `WebDriver` instance:
 ```java
-public static void main(String[] args) {
+public static void main(final String[] args) {
     // Create the configuration
-    CrawlerConfiguration config = new CrawlerConfigurationBuilder().setOffsiteRequestFiltering(true)
+    CrawlerConfiguration config = new CrawlerConfigurationBuilder()
+            .setOffsiteRequestFiltering(true)
             .addAllowedCrawlDomain("example.com")
             .addCrawlSeed(new CrawlRequestBuilder("http://example.com").build())
             .build();
@@ -67,4 +61,4 @@ public static void main(String[] args) {
 }
 ```
 
-That's it! In just a few lines you can make a crawler that crawls every link it finds, while filtering duplicate and offsite requests. You also get access to the _WebDriver_ instance, so you can use all the features that are provided by Selenium.
+That's it! In just a few lines you can create a crawler that crawls every link it finds, while filtering duplicate and offsite requests. You also get access to the `WebDriver` instance, so you can use all the features that are provided by Selenium.
