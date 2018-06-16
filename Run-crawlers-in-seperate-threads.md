@@ -9,7 +9,7 @@ To speed up the process, you could create a crawler for all the available produc
 
 It is important to note that the Selenium WebDriver is not thread-safe! Do not try to use the same instance from different threads.
 
-## Implementation
+## Implementation example
 
 The extending class has to implement the `Runnable` interface and the `run` method should call the crawler's `start` method.
 ```java
