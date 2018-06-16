@@ -22,3 +22,17 @@ public class MyCrawler extends BaseCrawler implements Runnable {
     }
 }
 ```
+
+Start the crawler in a seperate thread.
+```java
+// Create the configuration
+CrawlerConfiguration config = new CrawlerConfigurationBuilder()
+        .setOffsiteRequestFiltering(true)
+        .addAllowedCrawlDomain("example.com")
+        .addCrawlSeed(new CrawlRequestBuilder("http://example.com").build())
+        .build();
+
+// Create the crawler in a seperate thread using the configuration above
+MyCrawler crawler = new MyCrawler(config);
+new Thread(crawler).start();
+```
