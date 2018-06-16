@@ -12,16 +12,22 @@ The following callbacks are available:
 * [onStop](#onstop)
 
 ## [onStart](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onStart--)
-Callback which gets called when the crawler is started. Typically used to perform initialization (create handles/connections) before the crawling starts.
+Callback which gets called when the crawler is started.
+
+Typically used to perform initialization (create handles/connections) before the crawling starts.
 
 ## [onPageLoad](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onPageLoad-com.github.peterbencze.serritor.api.event.PageLoadEvent-)
-Callback which gets called when the browser loads the page. Typically used to find URLs to follow and extract specific data from the HTML source.
+Callback which gets called when the browser loads the page.
+
+Typically used to find URLs to follow and extract specific data from the HTML source.
 
 ## [onPageLoadTimeout](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onPageLoadTimeout-com.github.peterbencze.serritor.api.event.PageLoadTimeoutEvent-)
 Callback which gets called when the page does not load in the browser within the timeout period.
 
 ## [onNonHtmlContent](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onNonHtmlContent-com.github.peterbencze.serritor.api.event.NonHtmlContentEvent-)
-Callback which gets called when the content type is not HTML. Provides the opportunity to simply download the specific non-HTML resource.
+Callback which gets called when the content type is not HTML.
+
+Provides the opportunity to simply download the specific non-HTML resource.
 
 ## [onRequestRedirect](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onRequestRedirect-com.github.peterbencze.serritor.api.event.RequestRedirectEvent-)
 Callback which gets called when a request is redirected.
@@ -30,4 +36,6 @@ Callback which gets called when a request is redirected.
 Callback which gets called when a request error occurs.
 
 ## [onStop](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onStop--)
-Callback which gets called when the crawler is stopped. Typically used to perform resource cleanup (close handles/connections) after the run.
+Callback which gets called when the crawler is stopped.
+
+Typically used to perform resource cleanup (close handles/connections) after the run.
