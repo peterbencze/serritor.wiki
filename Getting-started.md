@@ -1,6 +1,8 @@
 # Getting started - the 5 minute guide
 
-The [BaseCrawler](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html) abstract class provides a skeletal implementation of a crawler to minimize the effort to create your own. The extending class should define the logic of the crawler. Below you can find a simple example that is enough to get you started:
+The [BaseCrawler](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html) abstract class provides a skeletal implementation of a crawler to minimize the effort to create your own. The extending class should define the logic of the crawler.
+
+Below you can find a simple example that is enough to get you started:
 ```java
 public class MyCrawler extends BaseCrawler {
 
