@@ -70,7 +70,7 @@ The default maximum is 1 minute.
 ### [Set the maximum crawl depth](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.CrawlerConfigurationBuilder.html#setMaximumCrawlDepth-int-)
 0 means no limit.
 
----
+***
 
 ### Example:
 ```java
