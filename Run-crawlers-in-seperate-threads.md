@@ -1,4 +1,4 @@
-# Running your crawlers in seperate threads
+# Speed up crawling
 
 Imagine the following situation:
 * You need to scrape product information from a large online store
