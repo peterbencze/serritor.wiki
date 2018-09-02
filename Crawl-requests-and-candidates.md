@@ -1,5 +1,10 @@
 # Crawl requests
-[Crawl requests](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlRequest.html) are used to specify which URLs the crawler should visit. To create one, use the [CrawlRequestBuilder](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlRequest.CrawlRequestBuilder.html) class.
+[Crawl requests](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlRequest.html) are used to specify which URLs the crawler should visit.
+
+## Create an instance
+Use:
+- [CrawlRequestBuilder](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlRequest.CrawlRequestBuilder.html): to create a customized crawl request
+- [createDefault](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlRequest.html#createDefault-java.lang.String-): to create a crawl request with the default configuration
 
 ## [Set the priority of the request](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlRequest.CrawlRequestBuilder.html#setPriority-int-)
 The priority determines the order in which requests are processed. Requests with higher priority will be processed earlier. Negative values represent low priority.
