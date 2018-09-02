@@ -3,7 +3,7 @@
 [UrlFinder](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/helper/UrlFinder.html) is a helper class which can be used to find URLs in HTML page sources using regular expressions.
 
 ## Create an instance
-To create a customized instance, use the [UrlFinderBuilder](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/helper/UrlFinder.UrlFinderBuilder.html) class. You need to provide one or more regex patterns which will be used to match URLs.
+An instance with the default configuration can be obtained by using the [createDefault](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/helper/UrlFinder.html#createDefault--) method. To create a customized instance, use the [UrlFinderBuilder](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/helper/UrlFinder.UrlFinderBuilder.html) class. You need to provide one or more regex patterns which will be used to match URLs.
 
 ### Specify the locating mechanisms
 Only elements matched by the provided mechanisms will be considered when matching for URLs.
@@ -48,9 +48,9 @@ public class MyCrawler extends BaseCrawler {
 
     public MyCrawler(final CrawlerConfiguration config) {
         super(config);
-        
+
         // Extract URLs from links on the crawled page
-        urlFinder = new UrlFinderBuilder(Pattern.compile(".+")).build();
+        urlFinder = UrlFinder.createDefault();
     }
 
     @Override
@@ -58,10 +58,9 @@ public class MyCrawler extends BaseCrawler {
         // Crawl every URL that match the given pattern
         urlFinder.findUrlsInPage(event)
                 .stream()
-                .map(CrawlRequestBuilder::new)
-                .map(CrawlRequestBuilder::build)
+                .map(CrawlRequest::createDefault)
                 .forEach(this::crawl);
-        
+
         // ...
     }
 }
