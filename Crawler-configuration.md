@@ -77,7 +77,7 @@ The default maximum is 1 minute.
 CrawlerConfiguration config = new CrawlerConfigurationBuilder()
         .setOffsiteRequestFiltering(true)
         .addAllowedCrawlDomain("example.com")
-        .addCrawlSeed(new CrawlRequestBuilder("http://example.com").build())
+        .addCrawlSeed(CrawlRequest.createDefault("http://example.com"))
         .setCrawlDelayStrategy(CrawlDelayStrategy.ADAPTIVE)
         .build();
 ```
