@@ -29,7 +29,7 @@ Start the crawler in a seperate thread.
 CrawlerConfiguration config = new CrawlerConfigurationBuilder()
         .setOffsiteRequestFiltering(true)
         .addAllowedCrawlDomain("example.com")
-        .addCrawlSeed(new CrawlRequestBuilder("http://example.com").build())
+        .addCrawlSeed(CrawlRequest.createDefault("http://example.com"))
         .build();
 
 // Create the crawler in a seperate thread using the configuration above
