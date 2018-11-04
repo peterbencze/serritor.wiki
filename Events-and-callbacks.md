@@ -45,6 +45,26 @@ Callback which gets called when the crawler is stopped.
 Typically used to perform resource cleanup (close handles/connections) after the run.
 
 ## Custom callbacks
-Custom callbacks are registered using the [registerCustomEventCallback](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#registerCustomEventCallback-com.github.peterbencze.serritor.api.event.CrawlEvent-com.github.peterbencze.serritor.api.PatternMatchingCallback-) method.
+Custom callbacks are registered using the [registerCustomEventCallback](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#registerCustomEventCallback-com.github.peterbencze.serritor.api.event.CrawlEvent-com.github.peterbencze.serritor.api.PatternMatchingCallback-) method. The input parameter should correspond to the event type.
 
 It is possible to register multiple callbacks for the same event type. If more than one callback is applicable (because their associated patterns match the URL of the current request), the framework will call all of them.
+
+Example:
+```java
+public class MyCrawler extends BaseCrawler {
+
+    public MyCrawler(final CrawlerConfiguration config) {
+        super(config);
+
+        registerCustomEventCallback(CrawlEvent.PAGE_LOAD,
+                new PatternMatchingCallback(Pattern.compile(".*foo.*"), this::myCustomOnPageLoad));
+    }
+
+    private void myCustomOnPageLoad(final PageLoadEvent event) {
+        // ...
+    }
+
+}
+```
+
+The specified callback will be invoked when the browser loads an URL containing the word "_foo_".
