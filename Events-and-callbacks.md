@@ -7,6 +7,7 @@ There are 2 types of callbacks:
 
 ## Default callbacks
 The following default callbacks are available:
+* [onBrowserInit](#onbrowserinit)
 * [onStart](#onstart)
 * [onResponseSuccess](#onresponsesuccess)
 * [onNonHtmlResponse](#onnonhtmlresponse)
@@ -15,6 +16,11 @@ The following default callbacks are available:
 * [onRequestRedirect](#onrequestredirect)
 * [onPageLoadTimeout](#onpageloadtimeout)
 * [onStop](#onstop)
+
+### [onBrowserInit](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onBrowserInit-org.openqa.selenium.WebDriver.Options-)
+Callback which is used to configure the browser before the crawling begins.
+
+By default, it sets the page load timeout to the default value of 3 minutes and maximizes the browser.
 
 ### [onStart](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onStart--)
 Callback which gets called when the crawler starts.
