@@ -61,7 +61,8 @@ public class MyCrawler extends Crawler {
         super(config);
 
         registerCustomCallback(ResponseSuccessEvent.class,
-                new PatternMatchingCallback<>(Pattern.compile(".*foo.*"), this::myCustomOnResponseSuccess));
+                new PatternMatchingCallback<>(Pattern.compile(".*foo.*"),
+                        this::myCustomOnResponseSuccess));
     }
 
     private void myCustomOnResponseSuccess(final ResponseSuccessEvent event) {
