@@ -33,7 +33,7 @@ The default validator attempts to create a `URI` instance from the string and pa
 
 (Recommendation: Use the [UrlValidator](https://commons.apache.org/proper/commons-validator/apidocs/org/apache/commons/validator/routines/UrlValidator.html) of the Apache Commons Library)
 
-## [Find URLs](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/helper/UrlFinder.html#findUrlsInPage-com.github.peterbencze.serritor.api.event.PageLoadEvent-)
+## [Find URLs](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/helper/UrlFinder.html#findUrlsInPage-com.github.peterbencze.serritor.api.CompleteCrawlResponse-)
 
 You can create new crawl requests from the returned list of validated URLs which then can be fed to the crawler.
 
@@ -42,21 +42,21 @@ You can create new crawl requests from the returned list of validated URLs which
 ## Example
 The following example finds URLs in the `href` attribute of every anchor element in the crawled page's HTML source.
 ```java
-public class MyCrawler extends BaseCrawler {
+public class MyCrawler extends Crawler {
 
     private final UrlFinder urlFinder;
 
     public MyCrawler(final CrawlerConfiguration config) {
         super(config);
 
-        // Extract URLs from links on the crawled page
+        // A helper class that is intended to make it easier to find URLs on web pages
         urlFinder = UrlFinder.createDefault();
     }
 
     @Override
-    protected void onPageLoad(final PageLoadEvent event) {
-        // Crawl every URL that match the given pattern
-        urlFinder.findUrlsInPage(event)
+    protected void onResponseSuccess(final ResponseSuccessEvent event) {
+        // Crawl every URL found on the page
+        urlFinder.findUrlsInPage(event.getCompleteCrawlResponse())
                 .stream()
                 .map(CrawlRequest::createDefault)
                 .forEach(this::crawl);
