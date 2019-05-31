@@ -11,28 +11,28 @@ It is important to note that the Selenium WebDriver is not thread-safe! Do not t
 
 ## Implementation example
 
-The extending class has to implement the `Runnable` interface and the `run` method should call the crawler's `start` method.
 ```java
-public class MyCrawler extends BaseCrawler implements Runnable {
-
-    // ...
-
-    public void run() {
-        start();
-    }
-}
-```
-
-Start the crawler in a seperate thread.
-```java
-// Create the configuration
-CrawlerConfiguration config = new CrawlerConfigurationBuilder()
-        .setOffsiteRequestFiltering(true)
+// Create the configurations
+CrawlerConfiguration electronicsCrawlerConfig = new CrawlerConfigurationBuilder()
+        .setOffsiteRequestFilterEnabled(true)
         .addAllowedCrawlDomain("example.com")
-        .addCrawlSeed(CrawlRequest.createDefault("http://example.com"))
+        .addCrawlSeed(createDefault("http://example.com/products/electronics"))
         .build();
 
-// Create the crawler in a seperate thread using the configuration above
-MyCrawler crawler = new MyCrawler(config);
-new Thread(crawler).start();
+CrawlerConfiguration foodCrawlerConfig = new CrawlerConfigurationBuilder()
+        .setOffsiteRequestFilterEnabled(true)
+        .addAllowedCrawlDomain("example.com")
+        .addCrawlSeed(createDefault("http://example.com/products/food"))
+        .build();
+
+// Create the crawlers using the configurations above
+ElectronicsCrawler electronicsCrawler = new ElectronicsCrawler(electronicsCrawlerConfig);
+FoodCrawler foodCrawler = new FoodCrawler(foodCrawlerConfig);
+
+// Start the crawlers in separate threads
+ExecutorService executorService = Executors.newCachedThreadPool();
+executorService.execute(electronicsCrawler::start);
+executorService.execute(foodCrawler::start);
+
+// Wait for termination and then shut down the executor service ...
 ```
