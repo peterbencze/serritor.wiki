@@ -1,12 +1,12 @@
 # Configure the crawler
 
-A [CrawlerConfiguration](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.html) which is passed to the crawler's constructor is used to specify the settings of the crawler. These settings come into effect when the crawler is started. To create a configuration, use the [CrawlerConfigurationBuilder](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.CrawlerConfigurationBuilder.html) class.
+A [CrawlerConfiguration](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.html) specifies the behavior of the crawler. These settings come into effect when the crawler is started. To create a configuration, use the [CrawlerConfigurationBuilder](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.CrawlerConfigurationBuilder.html) class.
 
 The default settings are the following:
 * Crawl strategy: **Breadth-first**
-* Duplicate request filtering: **Enabled**
-* Offsite request filtering: **Disabled**
-* Crawl depth limit: **None**
+* Duplicate request filter: **Enabled**
+* Offsite request filter: **Disabled**
+* Max crawl depth: **None**
 * Crawl delay strategy: **Fixed, 0 second (no delay)**
 
 ## Add crawl seeds
@@ -23,16 +23,16 @@ There are 2 strategies available:
 * Breadth-first: orders requests by the lowest crawl depth
 * Depth-first: orders requests by the highest crawl depth
 
-## [Toggle duplicate request filtering](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.CrawlerConfigurationBuilder.html#setDuplicateRequestFiltering-boolean-)
+## [Toggle duplicate request filter](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.CrawlerConfigurationBuilder.html#setDuplicateRequestFilterEnabled-boolean-)
 The duplicate request filter makes sure that a URL is only crawled exactly once. 
 
 Please note that if you disable it, your crawler could easily get into a crawl loop. It is recommended to leave it enabled.
 
-## [Toggle offsite request filtering](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.CrawlerConfigurationBuilder.html#setOffsiteRequestFiltering-boolean-)
+## [Toggle offsite request filter](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/CrawlerConfiguration.CrawlerConfigurationBuilder.html#setOffsiteRequestFilterEnabled-boolean-)
 The offsite request filter makes sure that only those URLs are crawled which belong in the allowed crawl domain (see below).
 
 ## Add allowed crawl domains
-This setting has effect only when offsite request filtering is enabled.
+This setting has effect only when the offsite request filter is enabled.
 
 Allowed crawl domains represent internet domains in which crawling is permitted. You should specify all the domains explicitly.
 
@@ -75,7 +75,7 @@ The default maximum is 1 minute.
 ## Example:
 ```java
 CrawlerConfiguration config = new CrawlerConfigurationBuilder()
-        .setOffsiteRequestFiltering(true)
+        .setOffsiteRequestFilterEnabled(true)
         .addAllowedCrawlDomain("example.com")
         .addCrawlSeed(CrawlRequest.createDefault("http://example.com"))
         .setCrawlDelayStrategy(CrawlDelayStrategy.ADAPTIVE)
