@@ -8,59 +8,63 @@ There are 2 types of callbacks:
 ## Default callbacks
 The following default callbacks are available:
 * [onStart](#onstart)
-* [onPageLoad](#onpageload)
-* [onPageLoadTimeout](#onpageloadtimeout)
-* [onNonHtmlContent](#onnonhtmlcontent)
+* [onResponseSuccess](#onresponsesuccess)
+* [onNonHtmlResponse](#onnonhtmlresponse)
+* [onNetworkError](#onnetworkerror)
+* [onResponseError](#onresponseerror)
 * [onRequestRedirect](#onrequestredirect)
-* [onRequestError](#onrequesterror)
+* [onPageLoadTimeout](#onpageloadtimeout)
 * [onStop](#onstop)
 
-### [onStart](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onStart--)
-Callback which gets called when the crawler is started.
+### [onStart](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onStart--)
+Callback which gets called when the crawler starts.
 
-Typically used to perform initialization (create handles/connections) before the crawling starts.
+Typically used to perform initialization (create handles/connections) before the crawling begins.
 
-### [onPageLoad](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onPageLoad-com.github.peterbencze.serritor.api.event.PageLoadEvent-)
-Callback which gets called when the browser loads the page.
+### [onResponseSuccess](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onResponseSuccess-com.github.peterbencze.serritor.api.event.ResponseSuccessEvent-)
+Callback which gets called when the browser loads the page and the HTTP status code of the response indicates success (2xx).
 
-Typically used to find URLs to follow and extract specific data from the HTML source.
+Typically used to find URLs to follow and to extract data from the HTML source.
 
-### [onPageLoadTimeout](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onPageLoadTimeout-com.github.peterbencze.serritor.api.event.PageLoadTimeoutEvent-)
-Callback which gets called when the page does not load in the browser within the timeout period.
+### [onNonHtmlResponse](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onNonHtmlResponse-com.github.peterbencze.serritor.api.event.NonHtmlResponseEvent-)
+Callback which gets called when the content type of the response is not text/html.
 
-### [onNonHtmlContent](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onNonHtmlContent-com.github.peterbencze.serritor.api.event.NonHtmlContentEvent-)
-Callback which gets called when the content type is not HTML.
+Provides the opportunity to download the non-HTML resource.
 
-Provides the opportunity to simply download the specific non-HTML resource.
+### [onNetworkError](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onNetworkError-com.github.peterbencze.serritor.api.event.NetworkErrorEvent-)
+Callback which gets called when a network error occurs.
 
-### [onRequestRedirect](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onRequestRedirect-com.github.peterbencze.serritor.api.event.RequestRedirectEvent-)
+### [onResponseError](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onResponseError-com.github.peterbencze.serritor.api.event.ResponseErrorEvent-)
+Callback which gets called when the browser loads the page and the HTTP status code of the response indicates error (4xx or 5xx).
+
+### [onRequestRedirect](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onRequestRedirect-com.github.peterbencze.serritor.api.event.RequestRedirectEvent-)
 Callback which gets called when a request is redirected.
 
-### [onRequestError](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onRequestError-com.github.peterbencze.serritor.api.event.RequestErrorEvent-)
-Callback which gets called when a request error occurs.
+### [onPageLoadTimeout](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onPageLoadTimeout-com.github.peterbencze.serritor.api.event.PageLoadTimeoutEvent-)
+Callback which gets called when the page does not load in the browser within the timeout period.
 
-### [onStop](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#onStop--)
-Callback which gets called when the crawler is stopped.
+### [onStop](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#onStop--)
+Callback which gets called when the crawler stops.
 
 Typically used to perform resource cleanup (close handles/connections) after the run.
 
 ## Custom callbacks
-Custom callbacks are registered using the [registerCustomEventCallback](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#registerCustomEventCallback-com.github.peterbencze.serritor.api.event.CrawlEvent-com.github.peterbencze.serritor.api.PatternMatchingCallback-) method. The input parameter should correspond to the event type.
+Custom callbacks are registered using the [registerCustomCallback](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#registerCustomCallback-java.lang.Class-com.github.peterbencze.serritor.api.PatternMatchingCallback-) method.
 
 It is possible to register multiple callbacks for the same event type. If more than one callback is applicable (because their associated patterns match the URL of the current request), the framework will call all of them.
 
 Example:
 ```java
-public class MyCrawler extends BaseCrawler {
+public class MyCrawler extends Crawler {
 
     public MyCrawler(final CrawlerConfiguration config) {
         super(config);
 
-        registerCustomEventCallback(CrawlEvent.PAGE_LOAD,
-                new PatternMatchingCallback(Pattern.compile(".*foo.*"), this::myCustomOnPageLoad));
+        registerCustomCallback(ResponseSuccessEvent.class,
+                new PatternMatchingCallback<>(Pattern.compile(".*foo.*"), this::myCustomOnResponseSuccess));
     }
 
-    private void myCustomOnPageLoad(final PageLoadEvent event) {
+    private void myCustomOnResponseSuccess(final ResponseSuccessEvent event) {
         // ...
     }
 
