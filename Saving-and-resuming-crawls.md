@@ -6,7 +6,7 @@ Use the [getState](https://peterbencze.github.io/serritor/com/github/peterbencze
 
 ## Resume state of the crawler
 
-There is a [constructor](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#Crawler-com.github.peterbencze.serritor.api.CrawlerState-) which takes a state object as argument. Once the crawler is recreated from the state object, use one of the [resume](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#resume--) methods to continue the crawl.
+There is a [constructor](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#Crawler-com.github.peterbencze.serritor.api.CrawlerState-) which takes a state object as argument. Once the crawler is recreated from the state object, use one of the [resume](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#resume--) methods to resume the crawl.
 
 ### Example
 
