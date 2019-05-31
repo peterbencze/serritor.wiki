@@ -1,28 +1,20 @@
 # Save and resume crawling sessions
 Sometimes, for large sites, it is desirable to save crawls and be able to resume them later.
 
-## [Save state](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#saveState-java.io.OutputStream-)
+## Obtain state of the crawler
+Use the [getState](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#getState--) method to obtain the current state of the crawler. This state object can be serialized and later be used to restore the crawler to that state.
 
-This operation requires the crawler to be started at least once.
+## Resume state of the crawler
 
-## [Resume state](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/BaseCrawler.html#resumeState-org.openqa.selenium.WebDriver-)
+There is a [constructor](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#Crawler-com.github.peterbencze.serritor.api.CrawlerState-) which takes a state object as argument. Once the crawler is recreated from the state object, use one of the [resume](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/Crawler.html#resume--) methods to continue the crawl.
 
-This operation requires the crawler to be stopped.
-
-### Example:
+### Example
 
 ```java
-// Create the configuration
-CrawlerConfiguration config = new CrawlerConfigurationBuilder()
-        .setOffsiteRequestFiltering(true)
-        .addAllowedCrawlDomain("example.com")
-        .addCrawlSeed(CrawlRequest.createDefault("http://example.com"))
-        .build();
+// Load previously saved state from somewhere
+// CrawlerState previousState = ...
 
-// Create the crawler using the configuration above
-MyCrawler crawler = new MyCrawler(config);
-
-// Resume a previously saved state using Google Chrome
-MyCrawler crawler = new MyCrawler(new FileInputStream("saved-state.ser"));
-crawler.resumeState(new ChromeDriver());
+// Resume crawl
+MyCrawler crawler = new MyCrawler(previousState);
+crawler.resume();
 ```
