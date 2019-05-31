@@ -5,7 +5,7 @@ Imagine the following situation:
 * The products are listed in different categories
 * The crawling takes a very long time to finish
 
-To speed up the process, you could create a crawler for all the available product categories and run them in seperate threads.
+To speed up the process, you could create a crawler for all the available product categories and run them in separate threads.
 
 It is important to note that the Selenium WebDriver is not thread-safe! Do not try to use the same instance from different threads.
 
