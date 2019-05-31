@@ -1,4 +1,4 @@
-# Finding URLs in HTML page sources
+# Find URLs in HTML page sources
 
 [UrlFinder](https://peterbencze.github.io/serritor/com/github/peterbencze/serritor/api/helper/UrlFinder.html) is a helper class which can be used to find URLs in HTML page sources using regular expressions.
 
