@@ -113,11 +113,11 @@ If cookie authentication is enabled, 2 cookies will also be set:
 * XSRF-TOKEN: with the CSRF token as value
 
 ### Access HTTP endpoints that require authentication
-The server will first look for the JWT in the HTTP Authorization request header. If the header is not present, it will then look for the authentication cookie.
+The server will look for the JWT in the HTTP Authorization request header. If the header is not present and cookie authentication is enabled, it will look for the authentication cookie.
 To prevent CSRF when using cookie authentication, an X-XSRF-TOKEN header must be present in the request. This header's value should match the value of the XSRF-TOKEN cookie.
 
 ### Access WebSocket endpoints that require authentication
-The server will first look for the JWT in the ```access_token``` query parameter. If the header is not present, it will then look for the authentication cookie.
+The server will first look for the JWT in the ```access_token``` query parameter. If the header is not present and cookie authentication is enabled, it will look for the authentication cookie.
 To prevent CSRF when using cookie authentication, the server will check the origin of the request.
 
 ### Register HTTP endpoints that require authentication
